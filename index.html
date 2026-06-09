@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Portfolio Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-container">
+        <div class="logo">
+            <i class='bx bx-trending-up logo-icon'></i>
+            <span>Crypto<span class="logo-accent">Pulse</span></span>
+        </div>
+        <nav class="header-nav">
+            <a href="#tab-dashboard" class="nav-link active">Дашборд</a>
+            <a href="#tab-market" class="nav-link">Рынок</a>
+            <a href="#tab-analytics" class="nav-link">Аналитика</a>
+        </nav>
+        <div class="header-actions">
+            <button id="theme-toggle" class="theme-btn" title="Переключить тему">
+                <i class='bx bx-sun' id="theme-icon"></i>
+            </button>
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <span class="user-name">Пользователь</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    
+    <section id="tab-dashboard" class="tab-content">
+        <div class="market-trends">
+            <div class="trend-card">
+                <div class="trend-coin">
+                    <i class='bx bxl-bitcoin coin-icon btc-color'></i>
+                    <div>
+                        <h4>Bitcoin</h4>
+                        <span>BTC/USD</span>
+                    </div>
+                </div>
+                <div class="trend-stats">
+                    <span class="trend-price">$67,500</span>
+                    <span class="trend-percent positive">+2.4% <i class='bx bx-up-arrow-alt'></i></span>
+                </div>
+            </div>
+            <div class="trend-card">
+                <div class="trend-coin">
+                    <i class='bx bxl-polygon coin-icon eth-color' style='color: #627eea;'></i>
+                    <div>
+                        <h4>Ethereum</h4>
+                        <span>ETH/USD</span>
+                    </div>
+                </div>
+                <div class="trend-stats">
+                    <span class="trend-price">$3,500</span>
+                    <span class="trend-percent positive">+1.8% <i class='bx bx-up-arrow-alt'></i></span>
+                </div>
+            </div>
+            <div class="trend-card">
+                <div class="trend-coin">
+                    <i class='bx bx-dollar-circle coin-icon sol-color' style='color: #14f195;'></i>
+                    <div>
+                        <h4>Solana</h4>
+                        <span>SOL/USD</span>
+                    </div>
+                </div>
+                <div class="trend-stats">
+                    <span class="trend-price">$165</span>
+                    <span class="trend-percent negative">-0.7% <i class='bx bx-down-arrow-alt'></i></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="balance-card">
+            <div class="balance-info">
+                <h2>Общая стоимость портфеля</h2>
+                <div class="balance-amount">$ <span id="total-balance">0.00</span></div>
+            </div>
+            <div class="balance-badge">
+                <i class='bx bx-shield-quarter'></i> Активы защищены
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="left-column">
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-plus-circle'></i> Новая транзакция</h3>
+                    <form id="crypto-form" novalidate>
+                        <div class="form-group form-inline-buttons">
+                            <button type="button" id="type-buy" class="type-btn active">Покупка</button>
+                            <button type="button" id="type-sell" class="type-btn">Продажа</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="coin-select">Выберите монету</label>
+                            <select id="coin-select" class="form-control">
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="BNB">Binance Coin (BNB)</option>
+                                <option value="SOL">Solana (SOL)</option>
+                                <option value="DOT">Polkadot (DOT)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount-input">Количество</label>
+                            <input type="text" id="amount-input" class="form-control" placeholder="0.00">
+                            <div class="error-feedback" id="amount-error"></div>
+                        </div>
+                        <button type="submit" class="btn"><i class='bx bx-add-to-queue'></i> Провести операцию</button>
+                    </form>
+                </div>
+
+                <div class="card alert-card">
+                    <h3 class="card-title"><i class='bx bx-bell'></i> Быстрый алерт цены</h3>
+                    <div class="alert-inputs">
+                        <select id="alert-coin" class="form-control">
+                            <option value="BTC">BTC</option>
+                            <option value="ETH">ETH</option>
+                            <option value="BNB">BNB</option>
+                            <option value="SOL">SOL</option>
+                            <option value="DOT">DOT</option>
+                        </select>
+                        <input type="text" id="alert-price" class="form-control" placeholder="Цена USD">
+                    </div>
+                    <div class="error-feedback" id="alert-error"></div>
+                    <button id="set-alert-btn" class="btn btn-outline" style="margin-top: 10px;">Создать уведомление</button>
+                    <div id="alert-status-msg" style="margin-top: 10px; font-size: 0.85rem; color: var(--accent);"></div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-wallet'></i> Текущие позиции</h3>
+                    <div class="toolbar">
+                        <div class="search-wrapper">
+                            <i class='bx bx-search search-icon'></i>
+                            <input type="text" id="search-input" placeholder="Поиск по названию...">
+                        </div>
+                        <select id="sort-select" class="sort-control">
+                            <option value="desc">Сначала дорогие</option>
+                            <option value="asc">Сначала дешевые</option>
+                        </select>
+                    </div>
+                    <ul id="asset-list" class="asset-list"></ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-history'></i> История транзакций</h3>
+                    
+                    <div class="filter-panel">
+                        <select id="filter-type" class="form-control filter-item">
+                            <option value="ALL">Все операции</option>
+                            <option value="BUY">Покупки</option>
+                            <option value="SELL">Продажи</option>
+                        </select>
+                        <select id="filter-coin" class="form-control filter-item">
+                            <option value="ALL">Все монеты</option>
+                            <option value="BTC">BTC</option>
+                            <option value="ETH">ETH</option>
+                            <option value="BNB">BNB</option>
+                            <option value="SOL">SOL</option>
+                            <option value="DOT">DOT</option>
+                        </select>
+                        <input type="text" id="filter-min-amount" class="form-control filter-item" placeholder="Мин. количество">
+                    </div>
+                    <div class="error-feedback" id="filter-error"></div>
+
+                    <div class="history-container">
+                        <ul id="history-list" class="history-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-market" class="tab-content">
+        <div class="card">
+            <h3 class="card-title"><i class='bx bx-globe'></i> Обзор крипторынка</h3>
+            <div class="market-table-container">
+                <table class="market-table">
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>Цена USD</th>
+                            <th>Изменение 24ч</th>
+                            <th>Объем торгов</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="market-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-analytics" class="tab-content">
+        <div class="analytics-grid">
+            <div class="left-analytics-column">
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-pie-chart-alt-2'></i> Структура портфеля</h3>
+                    <div id="analytics-distribution-container" class="distribution-list"></div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-calculator'></i> Калькулятор доходности стейкинга</h3>
+                    <form id="calc-form" novalidate>
+                        <div class="form-group">
+                            <label for="calc-amount">Сумма инвестиций ($)</label>
+                            <input type="text" id="calc-amount" class="form-control" placeholder="1000">
+                            <div class="error-feedback" id="calc-amount-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-apy">Годовая ставка (APY %)</label>
+                            <input type="text" id="calc-apy" class="form-control" placeholder="12">
+                            <div class="error-feedback" id="calc-apy-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-period">Период блокировки</label>
+                            <select id="calc-period" class="form-control">
+                                <option value="30">30 дней</option>
+                                <option value="90">90 дней</option>
+                                <option value="365">365 дней (1 год)</option>
+                            </select>
+                        </div>
+                        <div class="calc-result-box">
+                            <div>Ожидаемый доход: <span id="calc-profit-val" class="calc-highlight">$0.00</span></div>
+                            <div style="font-size: 0.85rem; margin-top: 4px; color: var(--text-muted);">Итоговая сумма: <span id="calc-total-val">$0.00</span></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class='bx bx-bar-chart-alt-2'></i> Расширенная статистика</h3>
+                <div class="stat-box-container">
+                    <div class="stat-box">
+                        <span class="stat-label">Всего уникальных монет</span>
+                        <span id="stat-unique-coins" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Самый крупный актив</span>
+                        <span id="stat-biggest-asset" class="stat-value">—</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Доминирование Bitcoin (BTC.D)</span>
+                        <span id="stat-btc-dominance" class="stat-value">0.0%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Чистый инвестиционный P&L (Фиатный оборот)</span>
+                        <span id="stat-pnl" class="stat-value">$0.00</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Уровень диверсификации</span>
+                        <span id="stat-diversification" class="stat-value">—</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Всего транзакций</span>
+                        <span id="stat-total-tx" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
